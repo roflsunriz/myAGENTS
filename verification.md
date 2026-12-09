@@ -1,5 +1,13 @@
 # 検証手順
 
+## 2026-12-09: 薄いハーネス原則に基づく指示書の全面刷新
+
+- 一次資料3件（[Boris Cherny YC 2026](https://www.ycrootaccess.com/p/boris-cherny-building-claude-code)・[Anthropic 3 Patterns](https://claude.com/resources/articles/harnessing-claudes-intelligence)・[Anthropic Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)）を本文まで確認し、根拠と採否判断を [findings.md](findings.md#薄いハーネス設計の調査と方針適用) へ記録した。
+- 単一ファイル完結（シンボリックリンク運用）を維持したまま、ルート `AGENTS.md`（335行・43,410バイト → 94行・15,897バイト）、`svg/AGENTS.md`（132行・16,910バイト → 38行・5,285バイト）、`threejs-blender/AGENTS.md`（118行・17,413バイト → 31行・5,435バイト）を大幅に簡潔化した（いずれも作業ツリー UTF-8 / CRLF 基準）。
+- 実サイト・UI（12ケース）、アンチAIスロップ（16ケース）、日本語表現（8ケース）、サブエージェント（9ケース）、SVG（5ケース）、Three.js / Blender（10ケース）の各判断例に加え、モデルがサボり・嵌りやすい非逃避・検証条件・安全境界・固有環境運用（ローカル検証スクリプト、昇格確認、Billing 停止時ローカル CI、Dependabot 28日、ReVanced）が新文面から欠落なく導けることを照合した。
+- 2026-12-09 にリポジトリ内全14 Markdown 文書のコードフェンス・相対リンク／見出しアンカー52件を検査してエラー0件、`git diff --check` 警告・エラー0件、`.\scripts\New-CommonAgentsLink.ps1 -RootPaths (Get-Location).Path -WhatIf` の正常スキップを確認した。
+- この確認は指示文と参照整合の静的検査であり、実プロジェクト・実モデル上での遵守率やトークン消費を実験測定した結果ではない。
+
 ## 2026-11-10: README本文と配布情報の整備
 
 - Git履歴の移動前後と現在のREADMEを比較し、移動案内・競合マーカー・新たなコードフェンス不整合が残っていないことを確認した。復元で追加された相対リンクの参照先とアンカーを確認した。
@@ -53,7 +61,7 @@
 
 ## アンチAIスロップ指針の内容確認
 
-[共通 AGENTS.md の設計原則](AGENTS.md#アンチaiスロップの設計原則)、[一次資料25件と統合判断](findings.md#一次資料25件と統合判断)、README、更新手順、変更履歴を照合する。出典にある規則をすべて必須化せず、次の判断が共通指針から導けることを確認する。
+[共通 AGENTS.md の UI・多言語・レスポンシブ](AGENTS.md#ui多言語レスポンシブ)、[一次資料25件と統合判断](findings.md#一次資料25件と統合判断)、README、更新手順、変更履歴を照合する。出典にある規則をすべて必須化せず、次の判断が共通指針から導けることを確認する。
 
 | ケース | 指針に必要な挙動 |
 | --- | --- |
@@ -80,7 +88,7 @@
 
 ## 日本語表現の原則の内容確認
 
-[AGENTS.md の「読みやすい日本語」](AGENTS.md#読みやすい日本語yomiyasuの原則) を変更した場合は、出典の本文と照合し、次のケースで判断が一貫することを確認する。
+[AGENTS.md の「応答・言語・日本語表現」](AGENTS.md#応答言語日本語表現) を変更した場合は、出典の本文と照合し、次のケースで判断が一貫することを確認する。
 
 | ケース | 指針に必要な挙動 |
 | --- | --- |
