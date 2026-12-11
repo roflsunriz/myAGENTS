@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`%USERPROFILE%\Documents` と `C:\filter-matome` 配下の全リポジトリ共通の上位方針（各リポジトリでは Git 管理外シンボリックリンク `COMMON-AGENTS.md` として参照）。
+`%USERPROFILE%\Documents` 配下の全リポジトリ共通の上位方針（各リポジトリでは Git 管理外シンボリックリンク `COMMON-AGENTS.md` として参照）。
 構成・環境・コマンド・調査知見・例外の根拠は各リポジトリの `findings.md`、純粋な指示と説明のみをローカル `AGENTS.md` に置く。
 
 ## 薄いハーネスと定期棚卸し
@@ -60,7 +60,7 @@ Anthropic のハーネス設計原則（[Agent Harness Design](https://claude.co
 - **自動チェック**: TypeScript／Bun は原則 `bun run lint`、`bun run format`、`bun run type-check`、`bun run build`、`bun run test` と CI・脆弱性検査を実行する（他言語も相当の型・lint・format・test・build・audit を実施）。E2E／CI 失敗は「無関係に見える」で放置せず原因を特定して直す。
 - **テスト設計**: テスト追加は不具合・退行・未接続を見つけて製品コードまで直す手段とする。バグ修正は可能な限り再発防止テストを追加する。正常系だけでなく、操作可能な全 UI 要素・境界・異常系・競合操作・状態遷移を検証し、自動化困難箇所も実データに基づくモック／headless で補う。
 - **UI・ブラウザ実環境検証**: UI・拡張・Electron・userscript は実ブラウザ／headless で操作し、screenshot・DOM・console・network を確認する。ユーザー提示の参照・既存画面と並べて比較し、独自デザインへすり替えない。clean／headless で再現しなくても実利用プロファイルの報告を否定せず環境差を比較する。配布物・deploy・launcher の不具合は実配信・実起動経路で確認する。
-- **ローカルブラウザ検証ツール**: Chrome は Google Chrome と raw CDP（`%USERPROFILE%\Documents\chrome-debug.ps1`）、Firefox は `firefox-debug.ps1`・RDP／Marionette を利用してよい。原則 headless とし、実利用プロファイルが必要な場合は許可範囲を確認する。Firefox 実プロファイル検証後は `%USERPROFILE%\Documents\Fix-FirefoxHomePrefs.ps1` を実行する。CDP／RDP／Marionette はユーザー向け文書へ不要に記載しない。
+- **ローカルブラウザ検証ツール**: Chrome は Google Chrome と raw CDP（`%USERPROFILE%\Documents\scripts\browser\chrome-debug.ps1`）、Firefox は `firefox-debug.ps1`・RDP／Marionette を利用してよい。原則 headless とし、実利用プロファイルが必要な場合は許可範囲を確認する。Firefox 実プロファイル検証後は `%USERPROFILE%\Documents\scripts\browser\Fix-FirefoxHomePrefs.ps1` を実行する。CDP／RDP／Marionette はユーザー向け文書へ不要に記載しない。
 - **実サイトの追加試行**: 依頼・既存許可範囲内の閲覧・操作・再検証は都度承認なしで進める。ただし同一サイトでの同じ失敗への追加試行は**初回込み最大3回（追加2回）**まで（ユーザー指定があれば優先）。ツール・URL・セッション変更や別件分割で回数をリセットせず、改善の根拠がない連打・rate limit 違反・権限迂回は上限前でも停止する。上限到達時は阻害要因・試行回数・代替検証・未検証リスク・再開条件を報告し、残作業を進める。
 
 ## ドキュメント・findings.md・変更履歴
