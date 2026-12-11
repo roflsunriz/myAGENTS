@@ -3,7 +3,7 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string[]]$RootPaths = @(
-        "$env:USERPROFILE\Documents",
+        "$env:USERPROFILE\Documents\repo-mine",
         "C:\filter-matome"
     ),
 
@@ -89,15 +89,24 @@ foreach ($repo in $repositories) {
     }
 
     $linkPath = Join-Path $repo $LinkName
+    $existing = Get-Item -LiteralPath $linkPath -Force -ErrorAction SilentlyContinue
 
-    if (Test-Path -LiteralPath $linkPath) {
-        $existing = Get-Item -LiteralPath $linkPath -Force
-        if ($existing.LinkType -eq "SymbolicLink" -and $existing.Target -eq $CommonAgentsPath) {
+    if ($existing) {
+        if ($existing.LinkType -ne "SymbolicLink") {
+            Write-Warning "Skip existing non-link path: $linkPath"
+            continue
+        }
+
+        if ($existing.Target -contains $CommonAgentsPath) {
             Write-Host "OK existing link: $linkPath"
             continue
         }
 
-        Write-Warning "Skip existing non-matching path: $linkPath"
+        if ($PSCmdlet.ShouldProcess($linkPath, "Update symbolic link to $CommonAgentsPath")) {
+            Remove-Item -LiteralPath $linkPath -Force
+            New-Item -ItemType SymbolicLink -Path $linkPath -Target $CommonAgentsPath | Out-Null
+            Write-Host "UPDATED: $linkPath -> $CommonAgentsPath"
+        }
         continue
     }
 

@@ -74,3 +74,9 @@
   - **削除・簡素化したもの**: 毎作業前の読了宣言儀式、完遂性・基本規律・最小実装の重複する禁止事項リスト、yomiyasu・アンチAIスロップの逐条長文解説、サブエージェントの過剰な一時フォルダ・固定 URL 手続き、旧 Code Mode（`functions.exec`）や固定30秒 timeout などの環境依存ハック、`svg/AGENTS.md`・`threejs-blender/AGENTS.md` の重複する手順説明。
   - **意図的に保持したもの**: モデルが実際にサボる・嵌る原則（表面的な完了扱い・無断削除・仮値放置・エラー握りつぶし・テスト改ざんの禁止、実ブラウザ／実機／多方向検証、一次情報確認）、安全・変更禁止・秘密保護の境界、ローカル固有の環境・運用ルール（`chrome-debug.ps1` 等、実サイト再試行上限、Windows 昇格確認、Billing 停止時のローカル CI 代用、Dependabot 毎月28日運用、ReVanced 必須事項、コミット／プッシュ規約、`findings.md` 運用）。
 - 次の行動: ルール改定やモデル世代交代時には、ルート `AGENTS.md` と各ローカル `AGENTS.md` を定期的に棚卸しし、モデルが自律的に満たせる手順縛りを削って、実際に再発するつまずきと検証境界だけを維持する。今回の文書改定だけで各モデルの実遵守率を実験測定したとは扱わない。
+
+## COMMON-AGENTS.md シンボリックリンクの移設追従
+
+- 2026-12-11: myAGENTS が `Documents\myAGENTS` から `Documents\repo-mine\myAGENTS` へ移設され、repo-mine 配下55リポジトリの `COMMON-AGENTS.md` が存在しない旧パスを指して全て壊れていた。全リンクを `C:\Users\UserName\Documents\repo-mine\myAGENTS\AGENTS.md` へ張り直した。
+- `scripts/New-CommonAgentsLink.ps1` は既存リンクのターゲット不一致をスキップしていたため、リンクを再作成するよう変更した。壊れたシンボリックリンクは `Test-Path` が false になるため、`Get-Item -Force` で存在判定する。
+- 既定の探索先を `Documents\repo-mine` へ変更した。`Documents` 直下を探索すると Git 管理下の `Codex` にまでリンクを作るため、実リポジトリの親を指定する。

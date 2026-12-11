@@ -4,7 +4,7 @@
 
 対象の主な作業場所:
 
-- `C:\Users\UserName\Documents`
+- `C:\Users\UserName\Documents\repo-mine`
 - `C:\filter-matome`
 
 ## 方針
@@ -56,7 +56,7 @@
 利用するプロジェクトのローカル `AGENTS.md` に、次の参照指示を追加します。この配置例と異なる場合は、実際の保存先へパスを変更してください。
 
 ```markdown
-SVG の制作・修正では、作業前に `C:\Users\UserName\Documents\myAGENTS\svg\AGENTS.md` を全文読み、追加指針として適用する。
+SVG の制作・修正では、作業前に `C:\Users\UserName\Documents\repo-mine\myAGENTS\svg\AGENTS.md` を全文読み、追加指針として適用する。
 共通の作業規律は `COMMON-AGENTS.md` に従う。
 ```
 
@@ -71,7 +71,7 @@ SVG の制作・修正では、作業前に `C:\Users\UserName\Documents\myAGENT
 利用するプロジェクトのローカル `AGENTS.md` に、次の参照指示を追記します。保存先が異なる場合は実際のパスへ変更してください。
 
 ```markdown
-Three.js または Blender で参照画像から制作するときは、作業前に `C:\Users\UserName\Documents\myAGENTS\threejs-blender\AGENTS.md` を全文読み、追加指針として適用する。
+Three.js または Blender で参照画像から制作するときは、作業前に `C:\Users\UserName\Documents\repo-mine\myAGENTS\threejs-blender\AGENTS.md` を全文読み、追加指針として適用する。
 共通の作業規律は `COMMON-AGENTS.md` に従う。
 ```
 
